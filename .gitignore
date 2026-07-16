@@ -1,0 +1,47 @@
+# ── Dependências ──────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+
+# ── Build ─────────────────────────────────────────────────────
+.next/
+out/
+build/
+dist/
+
+# ── Variáveis de ambiente (NUNCA subir) ───────────────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ── Logs ──────────────────────────────────────────────────────
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Sistema ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.pem
+
+# ── Editor ────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Downloads incompletos / temporários ───────────────────────
+*.crdownload
+*.part
+*.tmp
+
+# ── Config local do Claude Code (pessoal) ─────────────────────
+.claude/settings.local.json
+
+# ── Cache de build do TypeScript ──────────────────────────────
+tsconfig.tsbuildinfo
+
+# ── Arquivo solto de outro projeto (não pertence ao Comprec) ──
+public/images/sad.md

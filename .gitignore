@@ -42,6 +42,3 @@ Thumbs.db
 
 # ── Cache de build do TypeScript ──────────────────────────────
 tsconfig.tsbuildinfo
-
-# ── Arquivo solto de outro projeto (não pertence ao Comprec) ──
-public/images/sad.md

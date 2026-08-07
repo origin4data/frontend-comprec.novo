@@ -60,7 +60,8 @@ export function ParceirosContent() {
   const onSubmit = async (data: FormParceiro) => {
     setIsLoading(true);
     try {
-      const res = await fetch('/api/contact', {
+      // Rota própria: parceiro grava na tabela de parceiros, não na de leads.
+      const res = await fetch('/api/parceiros', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

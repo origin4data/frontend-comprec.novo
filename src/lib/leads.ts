@@ -1,7 +1,12 @@
 /**
- * Adaptação do formulário do site para o contrato do Comprec Hub.
- * Contrato de referência: POST /api/public/leads → LeadRequest
- *   { nome, email, whatsapp, tipoPrecatorio }  — os quatro obrigatórios.
+ * Adaptação dos formulários do site para os contratos do Comprec Hub.
+ *
+ * - POST /api/public/leads → LeadRequest  { nome, email, whatsapp, tipoPrecatorio }
+ * - POST /api/parceiros    → ParceiroRequest { nome, email, whatsapp }
+ *
+ * Os dois formulários gravam em tabelas diferentes: a separação é o endpoint
+ * de destino, não uma coluna. `tipoPrecatorio` não serve de discriminador — é
+ * um enum fechado no backend, e um valor fora da lista derruba a API com 500.
  */
 
 export const TIPOS_PRECATORIO = [
@@ -80,5 +85,36 @@ export function montarLeadRequest(form: FormularioLead): LeadRequest | null {
     email: form.email.trim().toLowerCase(),
     whatsapp,
     tipoPrecatorio: normalizarTipoPrecatorio(form.tipo),
+  };
+}
+
+export interface ParceiroRequest {
+  nome: string;
+  email: string;
+  whatsapp: string;
+}
+
+/** Formulário de parceria: o que /parceiros envia para /api/parceiros. */
+export interface FormularioParceiro {
+  nome: string;
+  email: string;
+  whatsapp: string;
+}
+
+/**
+ * Parceiro usa o mesmo regex de WhatsApp do lead, mas **não tem
+ * tipoPrecatorio** — mandar o campo a mais é inofensivo (o Spring ignora
+ * propriedade desconhecida por padrão), mas o contrato é este.
+ */
+export function montarParceiroRequest(
+  form: FormularioParceiro
+): ParceiroRequest | null {
+  const whatsapp = normalizarWhatsApp(form.whatsapp);
+  if (!whatsapp) return null;
+
+  return {
+    nome: form.nome.trim(),
+    email: form.email.trim().toLowerCase(),
+    whatsapp,
   };
 }

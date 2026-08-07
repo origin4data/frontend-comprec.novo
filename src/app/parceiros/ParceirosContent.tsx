@@ -68,12 +68,19 @@ export function ParceirosContent() {
           perfilInteresse: slidesPublico[activeCard].tituloCompleto,
         }),
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        const info = await res.json().catch(() => null);
+        throw new Error(info?.error ?? '');
+      }
       trackLead('parceiros', { perfil: slidesPublico[activeCard].tituloCompleto });
       setSuccess(true);
       reset();
-    } catch {
-      alert('Erro ao enviar. Tente novamente.');
+    } catch (err) {
+      alert(
+        err instanceof Error && err.message
+          ? `${err.message} Tente novamente.`
+          : 'Erro ao enviar. Tente novamente.'
+      );
     } finally {
       setIsLoading(false);
     }

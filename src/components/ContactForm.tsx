@@ -68,13 +68,20 @@ export function ContactForm({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, ...extraPayload }),
       });
-      if (!response.ok) throw new Error('Falha');
+      if (!response.ok) {
+        const info = await response.json().catch(() => null);
+        throw new Error(info?.error ?? 'Falha');
+      }
       trackLead('contato', { tipo: data.tipo || undefined });
       setShowSuccess(true);
       reset();
       onSuccess?.();
-    } catch {
-      alert('Erro ao enviar. Tente novamente.');
+    } catch (err) {
+      alert(
+        err instanceof Error && err.message !== 'Falha'
+          ? `${err.message} Tente novamente.`
+          : 'Erro ao enviar. Tente novamente.'
+      );
     } finally {
       setIsLoading(false);
     }
@@ -180,10 +187,10 @@ export function ContactForm({
             <option value="" disabled>
               Selecione uma opção
             </option>
-            <option value="Federal">Federal</option>
-            <option value="Estadual">Estadual</option>
-            <option value="Municipal">Municipal</option>
-            <option value="Não sei informar">Não sei informar</option>
+            <option value="FEDERAL">Federal</option>
+            <option value="ESTADUAL">Estadual</option>
+            <option value="MUNICIPAL">Municipal</option>
+            <option value="NAO_SEI">Não sei informar</option>
           </select>
         </div>
       )}

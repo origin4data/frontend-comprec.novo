@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.github
+.vercel
+.claude
+docs
+docker
+Dockerfile
+*.md
+
+# A imagem recebe env por build-arg (NEXT_PUBLIC_*) e pela stack (conta de serviço). Um .env.local copiado para
+# dentro dela levaria segredo para o registro e deixaria o build dependente da máquina de quem builda.
+.env*

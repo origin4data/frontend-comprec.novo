@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   phone: '(21) 98982-2163',
   phoneClean: '5521989822163',
   email: 'comprecativos@gmail.com',
-  address: 'Av. Presidente Vargas, 435 — Rio de Janeiro/RJ',
+  address: 'Avenida Rio Branco, 177 - 16° Andar — Rio de Janeiro/RJ',
   cnpj: '39.780.145/0001-98',
   social: {
     instagram: 'https://www.instagram.com/comprecativos/',

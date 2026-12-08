@@ -102,7 +102,7 @@ function JsonLd() {
     email: SITE_CONFIG.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Av. Presidente Vargas, 435',
+      streetAddress: 'Avenida Rio Branco, 177 - 16° Andar',
       addressLocality: 'Rio de Janeiro',
       addressRegion: 'RJ',
       addressCountry: 'BR',
